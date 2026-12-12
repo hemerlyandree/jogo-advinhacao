@@ -2,6 +2,8 @@ import { Header } from "./components/Header"
 
 import styles from "./app.module.css"
 
+import { Tip } from "./components/Tip"
+
 export default function App() {
 
   function HandleRestartGame(){
@@ -10,7 +12,8 @@ export default function App() {
   return (
     <div className={styles.container}>
       <main>
-        <Header current={5} max={10} onRestart={HandleRestartGame}/>
+        <Header current={5} max={10} onRestart={HandleRestartGame} />
+        <Tip tip="Linguagem de programação dinâmica mais utilizadas" />
       </main>
     </div>
   )
