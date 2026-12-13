@@ -11,14 +11,9 @@ import { WORDS, type Challenge } from "./utils/words"
 export default function App() {
   const [letter, setLetter] = useState("")
   const [attempts, setAttempts] = useState(0)
-  const [challenge, setChallenge] = useState<Challenge | null>(null)
-
-  function handleRestartGame() {
-    const isConfirmed = window.confirm("Você tem certeza que deseja reiniciar?")
-
-    if (isConfirmed) {
-      startGame()
-    }
+  const [challenge, setChallenge ] = useState<Challenge | null>(null)
+  function HandleRestartGame(){
+    alert("Reiniciar o jogo!")
   }
 
   function startGame() {
@@ -26,6 +21,7 @@ export default function App() {
     const randomWord = WORDS[index]
 
     setChallenge(randomWord)
+
     setLetter("")
     setAttempts(0)
   }
@@ -34,33 +30,27 @@ export default function App() {
     startGame()
   }, [])
 
-  if (!challenge) {
-    return
+  if(!challenge) {
+    return 
   }
 
   return (
     <div className={styles.container}>
       <main>
-        <Header current={attempts} max={10} onRestart={handleRestartGame} />
-        <Tip tip={challenge.tip} />
+        <Header current={attempts} max={10} onRestart={HandleRestartGame} />
+        <Tip tip="Linguagem de programação dinâmica mais utilizadas" />
 
         <div className={styles.word}>
-          {challenge.word.split("").map((_, index) => (
-            <Letter key={index} value="" />
+        {challenge.word.split("").map(() => (
+            <Letter value="" />
           ))}
         </div>
 
         <h4>Palpite</h4>
 
         <div className={styles.guess}>
-          <Input
-            autoFocus
-            maxLength={1}
-            placeholder="?"
-            value={letter}
-            onChange={(e) => setLetter(e.target.value)}
-          />
-          <Button title="Confirmar" />
+        <Input autoFocus maxLength={1} placeholder="?" />
+        <Button title ="Confirmar" />
         </div>
 
         <LettersUsed />
