@@ -13,7 +13,7 @@ type Props = {
 
 export function LettersUsed({ data }: Props) {
   return (
-    <div className={styles.LettersUsed}>
+    <div className={styles.letterUsed}>
       <h5>Letras utilizadas</h5>
       <div>
           {data.map(({ value, correct}) => (

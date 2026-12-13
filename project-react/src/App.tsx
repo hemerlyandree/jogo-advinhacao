@@ -28,6 +28,25 @@ export default function App() {
     setAttempts(0)
   }
 
+  function handleConfirm() {
+    if(!challenge) {
+      return
+    }
+
+    if(!letter.trim()) {
+      return alert("Digite uma letra!")
+    }
+
+    const value = letter.toUpperCase()
+    const exists = letterused.find((used) => used.value.toLocaleUpperCase() === value)
+
+    if(exists) {
+      return alert("Você já utilizou letra " + value)
+    }
+
+    setLetterUsed((prevState) => [...prevState, {value, correct: false}])
+    setLetter("")
+  }
   useEffect(() => {
     startGame()
   }, [])
@@ -51,8 +70,8 @@ export default function App() {
         <h4>Palpite</h4>
 
         <div className={styles.guess}>
-        <Input autoFocus maxLength={1} placeholder="?" />
-        <Button title ="Confirmar" />
+        <Input autoFocus maxLength={1} placeholder="?" value={letter} onChange={(e) => setLetter(e.target.value)}/>
+        <Button title ="Confirmar" onClick={handleConfirm} />
         </div>
 
         <LettersUsed data={letterused} />
