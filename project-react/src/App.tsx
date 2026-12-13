@@ -11,7 +11,8 @@ import { WORDS, type Challenge } from "./utils/words"
 export default function App() {
   const [score, setScore] = useState(0)
   const [letter, setLetter] = useState("")
-  const [attempts, setAttempts] = useState(0)
+
+  
   const [letterused, setLetterUsed] = useState<LettersUsedProps[]>([])
   const [challenge, setChallenge ] = useState<Challenge | null>(null)
 
@@ -26,7 +27,8 @@ export default function App() {
     setChallenge(randomWord)
 
     setLetter("")
-    setAttempts(0)
+    setScore(0)
+    setLetterUsed([])
   }
 
   function handleConfirm() {
@@ -65,13 +67,23 @@ export default function App() {
   return (
     <div className={styles.container}>
       <main>
-        <Header current={attempts} max={10} onRestart={HandleRestartGame} />
+        <Header current={score} max={10} onRestart={HandleRestartGame} />
         <Tip tip={challenge.tip} />
 
         <div className={styles.word}>
-        {challenge.word.split("").map(() => (
-            <Letter value="" />
-          ))}
+        {challenge.word.split("").map((char, index) => {
+          const letterUsed = letterused.find(
+            (used) => used.value.toUpperCase() === char.toUpperCase()
+          )
+
+          return (
+            <Letter
+              key={index}
+              value={letterUsed?.value}
+              color={letterUsed?.correct ? "correct" : "default"}
+            />
+          )
+        })}
         </div>
 
         <h4>Palpite</h4>
