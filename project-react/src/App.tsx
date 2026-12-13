@@ -9,6 +9,7 @@ import { useState, useEffect } from "react"
 import { WORDS, type Challenge } from "./utils/words"
 
 export default function App() {
+  const [score, setScore] = useState(0)
   const [letter, setLetter] = useState("")
   const [attempts, setAttempts] = useState(0)
   const [letterused, setLetterUsed] = useState<LettersUsedProps[]>([])
@@ -44,7 +45,13 @@ export default function App() {
       return alert("Você já utilizou letra " + value)
     }
 
-    setLetterUsed((prevState) => [...prevState, {value, correct: false}])
+    const hits = challenge.word.toUpperCase().split("").filter((char) => char === value).length
+
+    const correct = hits > 0
+    const currentScore = score + hits
+
+    setLetterUsed((prevState) => [...prevState, {value, correct}])
+    setScore(currentScore)
     setLetter("")
   }
   useEffect(() => {
@@ -59,7 +66,7 @@ export default function App() {
     <div className={styles.container}>
       <main>
         <Header current={attempts} max={10} onRestart={HandleRestartGame} />
-        <Tip tip="Linguagem de programação dinâmica mais utilizadas" />
+        <Tip tip={challenge.tip} />
 
         <div className={styles.word}>
         {challenge.word.split("").map(() => (
