@@ -9,6 +9,8 @@ import { useState, useEffect } from "react"
 import { WORDS, type Challenge } from "./utils/words"
 
 export default function App() {
+  const ATTEMPTS_MARGIN = 5
+
   const [score, setScore] = useState(0)
   const [letter, setLetter] = useState("")
 
@@ -67,7 +69,11 @@ export default function App() {
   return (
     <div className={styles.container}>
       <main>
-        <Header current={score} max={10} onRestart={HandleRestartGame} />
+        <Header
+          current={letterused.length}
+          max={challenge.word.length + ATTEMPTS_MARGIN}
+          onRestart={HandleRestartGame}
+        />
         <Tip tip={challenge.tip} />
 
         <div className={styles.word}>
